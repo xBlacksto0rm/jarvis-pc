@@ -1,0 +1,40 @@
+name: Build Jarvis PC exe
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag do release"
+        required: true
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Baixar asset do release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.event.release.tag_name || inputs.tag }}"
+          gh release download $tag --repo ${{ github.repository }} --pattern "JARVIS_PC_RELEASE.zip" --dir .
+          Expand-Archive JARVIS_PC_RELEASE.zip -DestinationPath src -Force
+          $raiz = Get-ChildItem src -Directory | Select-Object -First 1
+          if ($raiz) { Move-Item "$($raiz.FullName)\*" . -Force }
+      - name: Instalar dependências
+        run: pip install PySide6 edge-tts SpeechRecognition sounddevice requests pyttsx3 numpy pyinstaller
+      - name: Compilar
+        run: python build_windows.py
+      - name: Empacotar e anexar ao release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.event.release.tag_name || inputs.tag }}"
+          Compress-Archive -Path "dist/Jarvis PC" -DestinationPath JARVIS_PC_EXE.zip -Force
+          gh release upload $tag JARVIS_PC_EXE.zip --repo ${{ github.repository }} --clobber
