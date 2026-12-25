@@ -27,7 +27,7 @@ jobs:
           $raiz = Get-ChildItem src -Directory | Select-Object -First 1
           if ($raiz) { Move-Item "$($raiz.FullName)\*" . -Force }
       - name: Instalar dependências
-        run: pip install PySide6 edge-tts SpeechRecognition sounddevice requests pyttsx3 numpy pyinstaller
+        run: pip install PySide6 edge-tts SpeechRecognition sounddevice requests pyttsx3 numpy miniaudio pyinstaller
       - name: Compilar
         run: python build_windows.py
       - name: Empacotar e anexar ao release
