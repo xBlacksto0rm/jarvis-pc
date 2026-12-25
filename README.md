@@ -41,3 +41,15 @@ O Jarvis PC verifica atualizações no GitHub (xBlacksto0rm/jarvis-pc) ao abrir
 e avisa quando tem versão nova. Dá para desligar em "Atualizações
 automáticas" no painel, ou verificar na hora em "Verificar atualizações".
 Configurações, chave do Gemini e tarefas são preservadas na atualização.
+
+## Voz estilo Jarvis
+Voz padrão britânica calma (en-GB-RyanNeural) com efeito de timbre
+(grave elegante, equalização quente, reverb curto de sala e compressão).
+É uma aproximação de estilo, sem clonar a voz de nenhum ator/dublador real.
+Troque a voz e a intensidade do efeito no painel, com "Ouvir exemplo".
+
+## Meus programas
+Cadastre nome + caminho/atalho no painel (ex.: calculadora) e diga
+"Jarvis, abre a calculadora". Já vem com Calculadora, Bloco de Notas,
+Explorador e Paint, editáveis. O cadastro fica no config.json e é
+preservado nas atualizações.
